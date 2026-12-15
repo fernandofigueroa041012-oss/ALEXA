@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ella y yo ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --acento:#e8798f;          /* cambia este color si quieres otro tono */
+  --fondo:#14060b;
+  --fondo2:#240b14;
+  --texto:#fdf0f2;
+  --suave:rgba(253,240,242,.65);
+  --vidrio:rgba(255,255,255,.08);
+  --borde:rgba(255,255,255,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--fondo);color:var(--texto);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.bloqueado{overflow:hidden}
+img{display:block;max-width:100%}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+.etiqueta{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--suave)}
+.vidrio{background:var(--vidrio);border:1px solid var(--borde);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+
+/* ---------- Intro ---------- */
+#intro{position:fixed;inset:0;z-index:100;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:34px;text-align:center;padding:30px;transition:opacity 1.2s ease,visibility 1.2s}
+#intro.fuera{opacity:0;visibility:hidden}
+#intro h2{font-size:clamp(2rem,7vw,3.4rem);opacity:0;animation:aparecer 1.6s .3s forwards}
+#intro button{opacity:0;animation:aparecer 1.2s 1.6s forwards}
+@keyframes aparecer{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.btn{font-family:inherit;font-size:.95rem;font-weight:600;color:var(--texto);padding:15px 30px;border-radius:999px;cursor:pointer;
+  transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.16)}
+.btn.lleno{background:var(--acento);border:none;color:#2a0712}
+
+/* ---------- Portada ---------- */
+#portada{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.portada-img{position:absolute;inset:0;background:linear-gradient(135deg,#5a1428,#1c0710) center/cover;transform:scale(1.12);
+  transition:transform 2.5s cubic-bezier(.2,.7,.2,1)}
+body.listo .portada-img{transform:scale(1)}
+#portada::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,6,11,.15) 0%,rgba(20,6,11,.05) 40%,rgba(20,6,11,.85) 88%,var(--fondo) 100%)}
+.portada-txt{position:relative;z-index:2;padding:0 6vw 11vh;max-width:900px}
+.portada-txt h1{font-size:clamp(4.2rem,15vw,10rem);line-height:.9;letter-spacing:-.02em;margin:14px 0 18px}
+.portada-txt p{font-size:clamp(1rem,2.5vw,1.25rem);color:var(--suave);max-width:520px}
+.bajar{display:inline-flex;align-items:center;gap:10px;margin-top:34px;color:var(--texto);text-decoration:none;font-weight:600;font-size:.95rem}
+.bajar span{display:inline-block;animation:rebote 1.8s infinite}
+@keyframes rebote{50%{transform:translateY(5px)}}
+.portada-txt > *{opacity:0;transform:translateY(24px);transition:all 1.1s cubic-bezier(.2,.7,.2,1)}
+body.listo .portada-txt > *{opacity:1;transform:none}
+body.listo .portada-txt > *:nth-child(2){transition-delay:.15s}
+body.listo .portada-txt > *:nth-child(3){transition-delay:.3s}
+body.listo .portada-txt > *:nth-child(4){transition-delay:.45s}
+
+/* ---------- Botón de música ---------- */
+#musica{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:18px;z-index:40;border-radius:999px;padding:10px 18px 10px 12px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;color:var(--texto)}
+.ecualizador{width:30px;height:30px;border-radius:50%;background:var(--acento);display:flex;align-items:center;justify-content:center;gap:2px}
+.ecualizador i{width:3px;height:6px;background:#2a0712;border-radius:2px}
+#musica.sonando .ecualizador i{animation:barra .9s ease-in-out infinite}
+#musica.sonando .ecualizador i:nth-child(2){animation-delay:.2s}
+#musica.sonando .ecualizador i:nth-child(3){animation-delay:.4s}
+@keyframes barra{50%{height:14px}}
+#musica .info{font-size:.75rem;line-height:1.25}
+#musica .info small{color:var(--suave);display:block}
+
+/* ---------- Secciones ---------- */
+section{position:relative;padding:120px 6vw}
+.encabezado{max-width:1100px;margin:0 auto 60px}
+.encabezado h2{font-size:clamp(2.6rem,8vw,5rem);line-height:1;margin-top:12px}
+.encabezado h2 em{color:var(--acento)}
+.revelar{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.revelar.visible{opacity:1;transform:none}
+
+/* Contador */
+.contador{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.contador div{border-radius:24px;padding:28px 18px}
+.contador b{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;display:block}
+.contador span{color:var(--suave);font-size:.85rem}
+.nota-contador{max-width:1100px;margin:28px auto 0;color:var(--suave)}
+
+/* Capítulos */
+.capitulo{max-width:1100px;margin:0 auto 140px;display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:center}
+.capitulo:nth-child(even){grid-template-columns:1fr 1.15fr}
+.capitulo:nth-child(even) .cap-foto{order:2}
+.cap-foto{border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(135deg,#5a1428,#240b14)}
+.cap-foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.capitulo.visible .cap-foto img{transform:scale(1)}
+.cap-num{font-family:'Instrument Serif',serif;font-size:1.1rem;color:var(--acento)}
+.capitulo h3{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.05;margin:10px 0 18px}
+.capitulo p{color:var(--suave);line-height:1.8;font-size:1.05rem}
+.capitulo .fecha{margin-top:22px}
+
+/* Galería horizontal */
+#galeria{padding-left:0;padding-right:0}
+#galeria .encabezado{padding:0 6vw}
+.carrusel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 6vw 20px;scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.carrusel figure{flex:0 0 min(72vw,340px);scroll-snap-align:center;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;
+  background:linear-gradient(135deg,#5a1428,#240b14)}
+.carrusel img,.carrusel video{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.carrusel .sonido{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--borde);
+  background:rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:1rem;cursor:pointer}
+.carrusel figure:hover img{transform:scale(1.06)}
+.carrusel figcaption{position:absolute;left:0;right:0;bottom:0;padding:50px 18px 18px;font-size:.9rem;
+  background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.pista{padding:0 6vw;color:var(--suave);font-size:.8rem}
+
+/* Razones (tarjetas que giran) */
+.razones{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.razon{perspective:1000px;height:200px;cursor:pointer}
+.razon-in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.razon.girada .razon-in{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;border-radius:24px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cara.frente b{font-family:'Instrument Serif',serif;font-weight:400;font-size:3.2rem;color:var(--acento);line-height:1}
+.cara.atras{transform:rotateY(180deg);background:var(--acento);color:#2a0712;justify-content:center}
+.cara.atras p{font-family:'Instrument Serif',serif;font-size:1.65rem;line-height:1.2}
+
+/* Carta */
+.carta{max-width:760px;margin:auto;border-radius:28px;padding:clamp(30px,6vw,60px)}
+.carta-texto{font-family:'Instrument Serif',serif;font-size:clamp(1.35rem,3.4vw,1.75rem);line-height:1.55;white-space:pre-wrap;min-height:260px}
+.cursor{display:inline-block;width:2px;height:1.3em;background:var(--acento);vertical-align:text-bottom;animation:parpadeo 1s infinite}
+@keyframes parpadeo{50%{opacity:0}}
+.firma{margin-top:30px;font-family:'Instrument Serif',serif;font-style:italic;font-size:1.6rem;color:var(--acento);opacity:0;transition:opacity 1.5s}
+.firma.visible{opacity:1}
+
+/* Final */
+#final{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.final-img{position:absolute;inset:0;background:linear-gradient(135deg,#5a1428,#1c0710) center/cover;opacity:.35}
+#final::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 20%,var(--fondo) 85%)}
+.final-txt{position:relative;z-index:2;max-width:700px}
+.final-txt h2{font-size:clamp(3rem,11vw,6.5rem);line-height:.95;margin:16px 0 26px}
+.final-txt p{color:var(--suave);font-size:1.1rem;margin-bottom:36px}
+
+footer{text-align:center;padding:40px 20px 90px;color:var(--suave);font-size:.85rem}
+
+@media(max-width:780px){
+  .contador{grid-template-columns:repeat(2,1fr)}
+  .capitulo,.capitulo:nth-child(even){grid-template-columns:1fr;gap:28px;margin-bottom:100px}
+  .capitulo:nth-child(even) .cap-foto{order:0}
+  section{padding:90px 6vw}
+  #musica .info{display:none}
+  #musica{padding:10px}
+}
+</style>
+</head>
+<body class="bloqueado">
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="etiqueta" id="introPara">para ti</div>
+  <h2 class="serif">Hay algo que quiero decirte…</h2>
+  <button class="btn vidrio" id="entrar">Toca para entrar ❤️</button>
+</div>
+
+<!-- FLOTANTES -->
+<div id="musica" class="vidrio">
+  <div class="ecualizador"><i></i><i></i><i></i></div>
+  <div class="info"><span id="cancionNombre">Nuestra canción</span><small id="cancionArtista">toca para reproducir</small></div>
+</div>
+<audio id="audio" loop></audio>
+
+<!-- PORTADA -->
+<header id="portada">
+  <div class="portada-img" id="portadaImg"></div>
+  <div class="portada-txt">
+    <div class="etiqueta" id="dedicatoria">Para ella, con todo mi corazón</div>
+    <h1 class="serif">Ella y yo.</h1>
+    <p id="subtitulo">Una historia imperfecta, bonita y muy nuestra.</p>
+    <a href="#tiempo" class="bajar">❤️ Hay algo que quiero decirte <span>⌄</span></a>
+  </div>
+</header>
+
+<!-- CONTADOR -->
+<section id="tiempo">
+  <div class="encabezado revelar">
+    <div class="etiqueta">Desde que te conocí</div>
+    <h2 class="serif">Han pasado <em>exactamente</em></h2>
+  </div>
+  <div class="contador revelar">
+    <div class="vidrio"><b id="dias">0</b><span>días</span></div>
+    <div class="vidrio"><b id="horas">0</b><span>horas</span></div>
+    <div class="vidrio"><b id="minutos">0</b><span>minutos</span></div>
+    <div class="vidrio"><b id="segundos">0</b><span>segundos</span></div>
+  </div>
+  <p class="nota-contador revelar">…y sigue contando mientras lees esto.</p>
+</section>
+
+<!-- CAPÍTULOS -->
+<section>
+  <div class="encabezado revelar">
+    <div class="etiqueta">Nuestra historia</div>
+    <h2 class="serif">Capítulo por <em>capítulo</em></h2>
+  </div>
+  <div id="capitulos"></div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="encabezado revelar">
+    <div class="etiqueta">Pedacitos de nosotros</div>
+    <h2 class="serif">Fotos que <em>guardo</em></h2>
+  </div>
+  <div class="carrusel" id="carrusel"></div>
+  <p class="pista">← desliza →</p>
+</section>
+
+<!-- RAZONES -->
+<section>
+  <div class="encabezado revelar">
+    <div class="etiqueta">Toca cada tarjeta</div>
+    <h2 class="serif">Cosas que me <em>encantan</em> de ti</h2>
+  </div>
+  <div class="razones" id="razones"></div>
+</section>
+
+<!-- CARTA -->
+<section>
+  <div class="encabezado revelar" style="max-width:760px">
+    <div class="etiqueta">Léela despacito</div>
+    <h2 class="serif">Una carta para <em>ti</em></h2>
+  </div>
+  <div class="carta vidrio">
+    <div class="carta-texto" id="carta"><span class="cursor"></span></div>
+    <div class="firma" id="firma"></div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section id="final">
+  <div class="final-img" id="finalImg"></div>
+  <div class="final-txt revelar">
+    <div class="etiqueta">Y para terminar</div>
+    <h2 class="serif" id="finalTitulo">Te quiero.</h2>
+    <p id="finalFrase"></p>
+  </div>
+</section>
+
+<footer id="pie"></footer>
+
+<script>
+/* ===================================================================
+   Fotos en la carpeta "fotos" y videos en la carpeta "videos".
+   =================================================================== */
+const CONFIG = {
+  nombre: "Alexa",
+  tuNombre: "Fernando",
+  fechaQueNosConocimos: "2026-04-24T00:00:00",   // año-mes-díaThh:mm:ss
+
+  portada: "fotos/portada.jpeg",                   // la foto grande del inicio
+  subtitulo: "El inicio de nuestra historia.",
+    cancion: { youtube: "https://www.youtube.com/watch?v=H3ZZA-X1QXE&list=RDH3ZZA-X1QXE&start_radio=1", nombre: "MEDIA LUNA", artista: "MORA" },
+
+  capitulos: [
+    { foto:"fotos/1.jpeg", fecha:"Marzo 2026", titulo:"El día que te conocí",
+      texto:"Aqui sin querer fue el inicio de todos, dos personas cambiando miradas sin saber que serian el uno para el otro, El verte y saber que me ghosteabas y todo, pero ese dia de conocerte sin duda fue el mejor dia de mi vida" },
+    { foto:"fotos/2.jpeg", fecha:"mayo 2026", titulo:"La primera vez que te regale flores",
+      texto:"Desde ese dia supe que sin duda queria luchar por ti, el poder enamorarte porque eres maravillosa"},
+    { foto:"fotos/3.jpeg", fecha:"SIEMPRE ", titulo:"Cuando supe que eras tú",
+      texto:"Desde este momento fuiste abriendo mas tu corazon, de que escondias ese amor tan grande y tan bonito,me encanta todo de ti conocer cada detalle de ti" },
+  ],
+
+  galeria: [
+    { foto:"fotos/G1.jpeg", pie:"" },
+    { foto:"fotos/G2.jpeg", pie:"" },
+    { foto:"fotos/G3.jpeg", pie:"" },
+    { foto:"fotos/G4.jpeg", pie:"mi lugar favorito" },
+     { foto:"fotos/G.jpeg", pie:"ESTA FOTO SERA LA MEJOR" },
+    { video:"videos/MP31.mp4", pie:"" }, 
+  ],
+
+  razones: [
+    "Siempre te he dicho que me encantan tus ojos",
+    "El como me tratas con mucho amor , soy muy feliz",
+    "Lo mucho que me gusta pasar tiempo contigo",
+    "Tus besos, tus abrazos, tus te quiero mucho fer",
+    "me encanta que siempre estas para mi gorda",
+    "Todo. Literalmente todo.",
+  ],
+
+  carta:
+`Hola mi vida soy yo de nuevo
+Solo para recordarte siempre lo muchos que me gustas, de tenerte en mi vida, siempre dire que soy la persona mas afortunada
+por tenerte, amarte cada dia, demostrarte que vales mucho mi vida, que eres una mujer excepcional,inteligente,hermosa
+,decirte que yo quiero ser mejor cada dia para ti, porque tenes un corazon muy muy bonito que cuidar , proteger , no me canso de 
+decirlo que eres lo que un dia soñe, soy muy feliz a tu lado , saber que pude conquistar ese corazon tan lindooo que merece mucho
+amor , te quiero mucho gorda  
+
+Gracias por llegar a mi vida.`,
+
+  fotoFinal: "fotos/Final.jpeg",
+  fraseFinal: "Y esta historia apenas está empezando.",
+};
+/* =================================================================== */
+
+const $ = id => document.getElementById(id);
+
+/* --- Textos --- */
+$("introPara").textContent = "para " + CONFIG.nombre;
+$("dedicatoria").textContent = `Para ${CONFIG.nombre}, con todo mi corazón`;
+$("subtitulo").textContent = CONFIG.subtitulo;
+$("finalTitulo").textContent = `Te quiero, ${CONFIG.nombre}.`;
+$("firma").textContent = "— " + CONFIG.tuNombre;
+$("cancionNombre").textContent = CONFIG.cancion.nombre;
+document.title = `ALEXA FIGUEROA | Para ${CONFIG.nombre}`;
+
+/* --- Fotos de fondo (si no existen, queda el degradado) --- */
+function fondo(el, src){
+  const img = new Image();
+  img.onload = () => el.style.backgroundImage = `url("${src}")`;
+  img.src = src;
+}
+fondo($("portadaImg"), CONFIG.portada);
+fondo($("finalImg"), CONFIG.fotoFinal);
+const sinFoto = "this.style.opacity=0";
+
+/* --- Intro --- */
+const audio = $("audio");
+audio.src = CONFIG.cancion.archivo;
+$("entrar").onclick = () => {
+  $("intro").classList.add("fuera");
+  document.body.classList.remove("bloqueado");
+  document.body.classList.add("listo");
+  reproducir();
+};
+
+/* --- Música --- */
+function reproducir(){
+  audio.play().then(() => {
+    $("musica").classList.add("sonando");
+    $("cancionArtista").textContent = CONFIG.cancion.artista;
+  }).catch(() => {});
+}
+$("musica").onclick = () => {
+  if (audio.paused) reproducir();
+  else { audio.pause(); $("musica").classList.remove("sonando"); $("cancionArtista").textContent = "en pausa"; }
+};
+
+/* --- Contador --- */
+const inicio = new Date(CONFIG.fechaQueNosConocimos);
+function contar(){
+  const s = Math.max(0, Date.now() - inicio) / 1000;
+  $("dias").textContent = Math.floor(s / 86400).toLocaleString("es");
+  $("horas").textContent = Math.floor(s % 86400 / 3600);
+  $("minutos").textContent = Math.floor(s % 3600 / 60);
+  $("segundos").textContent = Math.floor(s % 60);
+}
+contar(); setInterval(contar, 1000);
+
+/* --- Capítulos --- */
+CONFIG.capitulos.forEach((c, i) => {
+  $("capitulos").insertAdjacentHTML("beforeend", `
+    <article class="capitulo revelar">
+      <div class="cap-foto"><img src="${c.foto}" alt="" loading="lazy" onerror="${sinFoto}"></div>
+      <div>
+        <div class="cap-num">Capítulo ${String(i + 1).padStart(2, "0")}</div>
+        <h3>${c.titulo}</h3>
+        <p>${c.texto}</p>
+        <div class="etiqueta fecha">${c.fecha}</div>
+      </div>
+    </article>`);
+});
+
+/* --- Galería --- */
+CONFIG.galeria.forEach(g => {
+  const media = g.video
+    ? `<video src="${g.video}" muted loop playsinline preload="metadata" onerror="${sinFoto}"></video>
+       <button class="sonido" aria-label="sonido">🔇</button>`
+    : `<img src="${g.foto}" alt="" loading="lazy" onerror="${sinFoto}">`;
+  $("carrusel").insertAdjacentHTML("beforeend", `<figure>${media}<figcaption>${g.pie}</figcaption></figure>`);
+});
+
+/* Los videos se reproducen solos cuando están a la vista */
+const obsVideo = new IntersectionObserver(es => es.forEach(e => {
+  e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause();
+}), { threshold: .6 });
+document.querySelectorAll(".carrusel video").forEach(v => obsVideo.observe(v));
+
+/* Botón de sonido del video (pausa la canción mientras suena el video) */
+document.querySelectorAll(".carrusel .sonido").forEach(b => b.onclick = () => {
+  const v = b.previousElementSibling;
+  document.querySelectorAll(".carrusel video").forEach(o => { if (o !== v) { o.muted = true; o.nextElementSibling.textContent = "🔇"; } });
+  v.muted = !v.muted;
+  b.textContent = v.muted ? "🔇" : "🔊";
+  if (!v.muted && !audio.paused) $("musica").click();
+});
+
+/* --- Razones --- */
+CONFIG.razones.forEach((r, i) => {
+  $("razones").insertAdjacentHTML("beforeend", `
+    <div class="razon revelar" onclick="this.classList.toggle('girada')">
+      <div class="razon-in">
+        <div class="cara frente vidrio"><b>${String(i + 1).padStart(2, "0")}</b><span class="etiqueta">toca aquí</span></div>
+        <div class="cara atras"><p>${r}</p></div>
+      </div>
+    </div>`);
+});
+
+/* --- Aparecer al hacer scroll --- */
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); }
+}), { threshold: .2 });
+document.querySelectorAll(".revelar").forEach(el => obs.observe(el));
+
+/* --- Carta que se escribe sola --- */
+let escrita = false;
+new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting || escrita) return;
+  escrita = true;
+  const cursor = $("carta").querySelector(".cursor");
+  let i = 0;
+  (function escribir(){
+    if (i < CONFIG.carta.length) {
+      const ch = CONFIG.carta[i++];
+      cursor.before(ch);
+      setTimeout(escribir, ch === "\n" ? 300 : ".,".includes(ch) ? 220 : 38);
+    } else { cursor.remove(); $("firma").classList.add("visible"); }
+  })();
+}, { threshold: .5 }).observe($("carta"));
+
+/* --- Final --- */
+$("finalFrase").textContent = CONFIG.fraseFinal;
+</script>
+</body>
+</html>
